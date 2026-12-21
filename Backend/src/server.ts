@@ -9,7 +9,7 @@ const app = express()
 
 
 app.use(cors({
-    origin:"http://localhost:3000/",
+    origin:"http://localhost:3000",
     credentials:false,
     methods:["POST","GET","DELETE","PUT","PATCH"],
     allowedHeaders:["content-type","Authorization"]
@@ -20,9 +20,11 @@ app.use(express.json());
 app.post("/ask",async(req,res)=>{
     try {
         const {query} = req?.body ?? {}
+        
         if(!query || !String(query.trim())) {
-           return res.status(400).json({error:"Please enter valid query!"})
+            return res.status(400).json({error:"Please enter valid query!"})
         }
+        console.log("alkdlaksdlkasd",query);
 
         const result = await structuredOutput(query);
         

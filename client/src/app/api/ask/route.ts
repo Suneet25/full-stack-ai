@@ -5,8 +5,9 @@ const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL ?? "http://localhost:500
 
 export async function POST(req:Request){
     try {
-
+        
         const body =await req.json();
+        console.log("ASDAsd",body);
 
         const jsonResponse = await fetch(`${BACKEND_URL}/ask`,{
             method:"POST",

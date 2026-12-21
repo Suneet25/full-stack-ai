@@ -19,6 +19,7 @@ export const createChatModel = () => {
             provider:"openai",
             model:new ChatOpenAI({
                 ...commonConfig,
+                apiKey:process.env.OPEN_AI_API_KEY,
                 model:"gpt-5.4-mini"
             })
         }
@@ -28,6 +29,8 @@ export const createChatModel = () => {
             provider:"groqai",
             model:new ChatGroq({
                 ...commonConfig,
+                                apiKey:process.env.GROQ_API_KEY,
+
                 model:"openai/gpt-oss-20b"
             })
         }
@@ -37,6 +40,8 @@ export const createChatModel = () => {
             provider:"geminiai",
             model:new ChatGoogle({
                 ...commonConfig,
+                                                apiKey:process.env.GEMINI_API_KEY,
+
                 model:"gemini-3.5-flash"
             })
         }
